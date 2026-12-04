@@ -3,47 +3,184 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Place Value Quest · ස්ථානීය අගය</title>
+<title>Number Zone · සංඛ්‍යා කලාප</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f1f4fa;--card:#ffffff;--ink:#1f2433;--mute:#5d6578;--line:#d7dce8;--mag:#c4195f;--sun:#f2b41b;--ok:#17803d;--bad:#c0272d;
---u:#1a4f9c;--th:#c0272d;--mi:#1b7a3d;--bi:#e0700f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151d;--card:#1c212d;--ink:#eef1f8;--mute:#a3abbd;--line:#333b4d;--mag:#ff5c9d;--ok:#4fd083;--bad:#ff7b80;--u:#6aa3f5;--th:#ff7b80;--mi:#4fd083;--bi:#ffa047}}
-:root[data-theme="dark"]{--bg:#12151d;--card:#1c212d;--ink:#eef1f8;--mute:#a3abbd;--line:#333b4d;--mag:#ff5c9d;--ok:#4fd083;--bad:#ff7b80;--u:#6aa3f5;--th:#ff7b80;--mi:#4fd083;--bi:#ffa047}
+:root{
+  --bg:#f1f4fa;--card:#ffffff;--ink:#1f2433;--mute:#5d6578;--line:#d7dce8;
+  --mag:#c4195f;--sun:#f2b41b;--ok:#17803d;--bad:#c0272d;
+  --u:#1a4f9c;--th:#c0272d;--mi:#1b7a3d;--bi:#e0700f;
+  --shadow:0 4px 20px rgba(31,36,51,.08);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12151d;--card:#1c212d;--ink:#eef1f8;--mute:#a3abbd;--line:#333b4d;
+    --mag:#ff5c9d;--ok:#4fd083;--bad:#ff7b80;
+    --u:#6aa3f5;--th:#ff7b80;--mi:#4fd083;--bi:#ffa047;
+    --shadow:0 4px 20px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12151d;--card:#1c212d;--ink:#eef1f8;--mute:#a3abbd;--line:#333b4d;
+  --mag:#ff5c9d;--ok:#4fd083;--bad:#ff7b80;
+  --u:#6aa3f5;--th:#ff7b80;--mi:#4fd083;--bi:#ffa047;
+  --shadow:0 4px 20px rgba(0,0,0,.35);
+}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*:before,*:after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Sinhala','Lexend',system-ui,sans-serif;font-size:17px;line-height:1.5;min-height:100vh}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
-h1{font-family:'Lexend','Noto Sans Sinhala',sans-serif;font-weight:800;font-size:clamp(1.9rem,7vw,2.6rem);line-height:1.1;margin:8px 0 4px;color:var(--mag)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Noto Sans Sinhala','Lexend',system-ui,sans-serif;
+  font-size:17px;line-height:1.5;min-height:100vh;
+}
+body::before{
+  content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+  background:var(--bg);z-index:10;
+}
+main{max-width:640px;margin:0 auto;padding:16px 16px 48px}
+
+/* Top bar */
+.top{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  margin-bottom:12px;flex-wrap:wrap;
+}
 .seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
 .seg button{border:0;background:none;color:var(--mute);font:inherit;font-size:.9rem;padding:6px 14px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--mag);color:#fff;font-weight:600}
+.nav-btn{
+  border:2px solid var(--line);background:var(--card);color:var(--ink);
+  font:inherit;font-size:.9rem;padding:6px 14px;border-radius:999px;cursor:pointer;
+}
+.nav-btn.active{border-color:var(--mag);background:color-mix(in srgb,var(--mag) 12%,var(--card))}
 button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.sub{color:var(--mute);margin:0 0 18px}
-.lv{display:grid;gap:10px;margin:14px 0}
-.lv button{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:12px 14px;border-radius:14px;cursor:pointer}
-.lv button[aria-pressed="true"]{border-color:var(--mag);box-shadow:0 0 0 3px color-mix(in srgb,var(--mag) 25%,transparent)}
-.lv .bar{display:flex;gap:3px}.lv .bar i{width:14px;height:22px;border-radius:3px;display:block}
-.lv small{color:var(--mute);display:block;font-size:.8rem}
-.go{border:0;background:var(--mag);color:#fff;font:inherit;font-weight:800;font-size:1.1rem;padding:13px 28px;border-radius:14px;cursor:pointer;width:100%}
+
+/* Typography */
+h1{
+  font-family:'Lexend','Noto Sans Sinhala',sans-serif;font-weight:800;
+  font-size:clamp(1.7rem,6.5vw,2.4rem);line-height:1.15;margin:4px 0 6px;color:var(--mag);
+}
+.sub{color:var(--mute);margin:0 0 16px}
+.section-title{
+  font-family:'Lexend','Noto Sans Sinhala',sans-serif;font-weight:700;
+  font-size:1.15rem;margin:20px 0 10px;
+}
+
+/* Cards & buttons */
+.card{
+  background:var(--card);border:2px solid var(--line);border-radius:16px;
+  padding:16px;margin-bottom:12px;box-shadow:var(--shadow);
+}
+.go{
+  border:0;background:var(--mag);color:#fff;font:inherit;font-weight:800;
+  font-size:1.1rem;padding:13px 28px;border-radius:14px;cursor:pointer;width:100%;
+}
 .go:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px}
+.row button{flex:1;font:inherit;font-weight:600;border-radius:12px;padding:12px;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.row .p{background:var(--mag);border-color:var(--mag);color:#fff}
+
+/* Auth bar */
+.auth-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--card);border:2px solid var(--line);border-radius:14px;
+  padding:10px 14px;margin-bottom:16px;font-size:.9rem;
+}
+.auth-bar .user{display:flex;align-items:center;gap:8px;min-width:0}
+.auth-bar .avatar{
+  width:32px;height:32px;border-radius:50%;background:var(--mag);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;flex-shrink:0;
+}
+.auth-bar .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.auth-bar .status{font-size:.78rem;color:var(--mute)}
+.auth-actions{display:flex;gap:6px;flex-shrink:0}
+.auth-actions button{
+  border:2px solid var(--line);background:var(--card);color:var(--ink);
+  font:inherit;font-size:.82rem;padding:6px 12px;border-radius:999px;cursor:pointer;
+}
+.auth-actions button.primary{background:var(--mag);border-color:var(--mag);color:#fff}
+
+/* Game library */
+.games{display:grid;gap:12px}
+.game-card{
+  display:flex;gap:14px;align-items:flex-start;text-align:left;
+  border:2px solid var(--line);background:var(--card);color:var(--ink);
+  font:inherit;padding:14px;border-radius:16px;cursor:pointer;width:100%;
+  transition:border-color .15s,box-shadow .15s;
+}
+.game-card:hover{border-color:var(--mag)}
+.game-card.locked{opacity:.55;cursor:default}
+.game-card .icon{
+  width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;flex-shrink:0;background:color-mix(in srgb,var(--mag) 12%,var(--card));
+}
+.game-card h3{margin:0 0 2px;font-size:1.05rem;font-weight:700}
+.game-card p{margin:0;font-size:.85rem;color:var(--mute)}
+.game-card .meta{margin-top:6px;font-size:.78rem;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap}
+.badge{
+  display:inline-block;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:600;
+  background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ok);
+}
+.badge.soon{background:color-mix(in srgb,var(--mute) 18%,var(--card));color:var(--mute)}
+
+/* Dashboard */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat{
+  background:var(--card);border:2px solid var(--line);border-radius:14px;
+  padding:12px 8px;text-align:center;
+}
+.stat .num{font-family:'Lexend',sans-serif;font-weight:800;font-size:1.5rem;color:var(--mag);line-height:1.1}
+.stat .lbl{font-size:.75rem;color:var(--mute);margin-top:2px}
+.progress-list{display:grid;gap:10px}
+.prog-item{
+  background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;
+}
+.prog-item .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.prog-item .name{font-weight:600}
+.prog-item .score{font-family:'Lexend',sans-serif;font-weight:700;color:var(--mag)}
+.bar-bg{height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;background:var(--sun);border-radius:6px;transition:width .3s}
+.stars-sm{letter-spacing:.15em;font-size:1.1rem}
+
+/* Level select */
+.lv{display:grid;gap:10px;margin:14px 0}
+.lv button{
+  display:flex;align-items:center;gap:12px;text-align:left;
+  border:2px solid var(--line);background:var(--card);color:var(--ink);
+  font:inherit;padding:12px 14px;border-radius:14px;cursor:pointer;
+}
+.lv button[aria-pressed="true"]{border-color:var(--mag);box-shadow:0 0 0 3px color-mix(in srgb,var(--mag) 25%,transparent)}
+.lv .bar{display:flex;gap:3px}
+.lv .bar i{width:14px;height:22px;border-radius:3px;display:block}
+.lv small{color:var(--mute);display:block;font-size:.8rem}
+
+/* Game HUD */
 .hud{display:flex;justify-content:space-between;align-items:center;font-size:.95rem;color:var(--mute);margin-bottom:8px}
-.prog{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:12px}.prog i{display:block;height:100%;background:var(--sun);transition:width .3s}
+.prog{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:12px}
+.prog i{display:block;height:100%;background:var(--sun);transition:width .3s}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .legend span{font-size:.78rem;color:#fff;padding:2px 10px;border-radius:999px}
 .mat{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 10px;margin-bottom:12px;text-align:center}
 .num{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px}
 .grp{display:flex;gap:3px}
-.d{--t:clamp(1.7rem,6.6vw,2.7rem);width:var(--t);height:calc(var(--t)*1.3);display:flex;align-items:center;justify-content:center;border-radius:7px;color:#fff;font-family:'Lexend',sans-serif;font-weight:700;font-size:calc(var(--t)*.8)}
+.d{
+  --t:clamp(1.7rem,6.6vw,2.7rem);width:var(--t);height:calc(var(--t)*1.3);
+  display:flex;align-items:center;justify-content:center;border-radius:7px;
+  color:#fff;font-family:'Lexend',sans-serif;font-weight:700;font-size:calc(var(--t)*.8);
+}
 .d.hi{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 5px 0 -1px var(--ink)}
 .z0{background:var(--u)}.z1{background:var(--th)}.z2{background:var(--mi)}.z3{background:var(--bi)}
 .q{font-size:1.15rem;font-weight:600;margin:6px 0 12px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:420px){.opts{grid-template-columns:1fr}}
-.opts button{border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-family:'Lexend','Noto Sans Sinhala',sans-serif;font-weight:500;padding:13px 10px;border-radius:12px;cursor:pointer;min-height:54px}
+.opts button{
+  border:2px solid var(--line);background:var(--card);color:var(--ink);
+  font:inherit;font-family:'Lexend','Noto Sans Sinhala',sans-serif;font-weight:500;
+  padding:13px 10px;border-radius:12px;cursor:pointer;min-height:54px;
+}
 .opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
 .opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
 .fb{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--card);border:2px solid var(--line)}
@@ -52,189 +189,877 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .pad{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
 .pad button{width:54px;height:62px;border:0;border-radius:10px;background:var(--mag);color:#fff;font-family:'Lexend',sans-serif;font-weight:700;font-size:1.6rem;cursor:pointer}
 .pad button:disabled{opacity:.25}
-.ans{min-height:64px;display:flex;align-items:center;justify-content:center;font-family:'Lexend',sans-serif;font-weight:700;font-size:1.8rem;letter-spacing:.06em;border:2px dashed var(--line);border-radius:12px;margin:10px 0}
-.row{display:flex;gap:10px}.row button{flex:1;font:inherit;font-weight:600;border-radius:12px;padding:12px;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink)}
-.row .p{background:var(--mag);border-color:var(--mag);color:#fff}
+.ans{
+  min-height:64px;display:flex;align-items:center;justify-content:center;
+  font-family:'Lexend',sans-serif;font-weight:700;font-size:1.8rem;letter-spacing:.06em;
+  border:2px dashed var(--line);border-radius:12px;margin:10px 0;
+}
 .big{font-family:'Lexend',sans-serif;font-weight:800;font-size:4rem;color:var(--mag);line-height:1;margin:6px 0}
 .stars{font-size:2.4rem;letter-spacing:.2em}
 .hide{display:none}
+
+/* Name box */
+.name-box{display:flex;gap:8px;margin-bottom:12px}
+.name-box input{
+  flex:1;border:2px solid var(--line);background:var(--card);color:var(--ink);
+  font:inherit;padding:10px 14px;border-radius:12px;
+}
+.name-box button{border:0;background:var(--mag);color:#fff;font:inherit;font-weight:600;padding:10px 16px;border-radius:12px;cursor:pointer}
+
+/* Empty / loading / toast */
+.empty{text-align:center;padding:30px 16px;color:var(--mute)}
+.empty .emoji{font-size:2.5rem;margin-bottom:8px}
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;
+  font-size:.9rem;z-index:100;opacity:0;transition:opacity .3s;pointer-events:none;
+  max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1}
+.sync-dot{
+  width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px;
+  background:var(--ok);
+}
+.sync-dot.off{background:var(--mute)}
+.loading{opacity:.6;pointer-events:none}
 </style>
 </head>
 <body>
 <main>
- <div class="top"><div class="seg" role="group" aria-label="Language"><button id="lsi" aria-pressed="true">සිංහල</button><button id="len" aria-pressed="false">English</button></div><span id="best" class="sub" style="margin:0"></span></div>
+  <!-- Top bar -->
+  <div class="top">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="lsi" aria-pressed="true">සිංහල</button>
+      <button id="len" aria-pressed="false">English</button>
+    </div>
+    <div style="display:flex;gap:6px">
+      <button class="nav-btn" id="navHome">🏠</button>
+      <button class="nav-btn" id="navDash">📊</button>
+    </div>
+  </div>
 
- <section id="home">
-  <h1 id="t1"></h1><p class="sub" id="t2"></p>
-  <div class="lv" id="lv"></div>
-  <button class="go" id="start"></button>
- </section>
+  <!-- Auth status -->
+  <div class="auth-bar" id="authBar">
+    <div class="user">
+      <div class="avatar" id="avatar">?</div>
+      <div>
+        <div class="name" id="authName">...</div>
+        <div class="status" id="authStatus"></div>
+      </div>
+    </div>
+    <div class="auth-actions" id="authActions"></div>
+  </div>
 
- <section id="game" class="hide">
-  <div class="hud"><span id="hq"></span><span id="hs"></span></div>
-  <div class="prog"><i id="pb"></i></div>
-  <div class="legend" id="leg"></div>
-  <div class="mat" id="mat"></div>
-  <div class="q" id="q"></div>
-  <div id="body"></div>
-  <div id="fb" class="fb hide"></div>
- </section>
+  <!-- ========== HOME ========== -->
+  <section id="home">
+    <h1 id="t1"></h1>
+    <p class="sub" id="t2"></p>
 
- <section id="end" class="hide" style="text-align:center">
-  <p class="sub" id="e1" style="margin-top:20px"></p>
-  <div class="big" id="e2"></div><div class="stars" id="e3"></div><p id="e4"></p>
-  <div class="row"><button class="p" id="again"></button><button id="home2"></button></div>
- </section>
+    <div class="name-box">
+      <input id="playerName" maxlength="20" placeholder="">
+      <button id="saveName">✓</button>
+    </div>
+
+    <div class="section-title" id="gamesTitle"></div>
+    <div class="games" id="gameList"></div>
+  </section>
+
+  <!-- ========== DASHBOARD ========== -->
+  <section id="dashboard" class="hide">
+    <h1 id="dashTitle"></h1>
+    <p class="sub" id="dashSub"></p>
+
+    <div class="stats" id="statsRow"></div>
+
+    <div class="section-title" id="progressTitle"></div>
+    <div class="progress-list" id="progressList"></div>
+
+    <div style="margin-top:20px">
+      <button class="go" id="playFromDash"></button>
+    </div>
+  </section>
+
+  <!-- ========== PLACE VALUE LEVEL SELECT ========== -->
+  <section id="pvHome" class="hide">
+    <h1 id="pvTitle"></h1>
+    <p class="sub" id="pvSub"></p>
+    <div class="lv" id="lv"></div>
+    <button class="go" id="startPV"></button>
+    <div style="margin-top:12px">
+      <button class="nav-btn" id="backFromPV" style="width:100%">←</button>
+    </div>
+  </section>
+
+  <!-- ========== PLACE VALUE GAME ========== -->
+  <section id="game" class="hide">
+    <div class="hud"><span id="hq"></span><span id="hs"></span></div>
+    <div class="prog"><i id="pb"></i></div>
+    <div class="legend" id="leg"></div>
+    <div class="mat" id="mat"></div>
+    <div class="q" id="q"></div>
+    <div id="body"></div>
+    <div id="fb" class="fb hide"></div>
+  </section>
+
+  <!-- ========== END SCREEN ========== -->
+  <section id="end" class="hide" style="text-align:center">
+    <p class="sub" id="e1" style="margin-top:20px"></p>
+    <div class="big" id="e2"></div>
+    <div class="stars" id="e3"></div>
+    <p id="e4"></p>
+    <div class="row">
+      <button class="p" id="again"></button>
+      <button id="home2"></button>
+    </div>
+  </section>
 </main>
+
+<div class="toast" id="toast"></div>
+
+<!-- Firebase SDKs (compat for simple script usage) -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
 <script>
-const $=id=>document.getElementById(id);
-const PS=["ඒකස්ථානය","දහයස්ථානය","සියස්ථානය","දහස්ථානය","දස දහස්ථානය","සිය දහස්ථානය","මිලියනස්ථානය","දස මිලියනස්ථානය","සිය මිලියනස්ථානය","බිලියනස්ථානය","දස බිලියනස්ථානය","සිය බිලියනස්ථානය"];
-const PE=["ones","tens","hundreds","thousands","ten thousands","hundred thousands","millions","ten millions","hundred millions","billions","ten billions","hundred billions"];
-const ZS=["ඒකක කලාපය","දහස් කලාපය","මිලියන කලාපය","බිලියන කලාපය"];
-const ZE=["Units zone","Thousands zone","Millions zone","Billions zone"];
-const TX={
-si:{t1:"ස්ථානීය අගය",t2:"සංඛ්‍යා කලාප සමඟ සෙල්ලම් කරමු",lv:["දහස් කලාපය දක්වා","මිලියන කලාපය දක්වා","බිලියන කලාපය දක්වා"],ex:["ඉලක්කම් 4 – 6","ඉලක්කම් 7 – 9","ඉලක්කම් 10 – 12"],start:"ආරම්භ කරන්න",
- qv:"යටින් ඉරක් ඇඳ ඇති ඉලක්කමේ නිරූපිත අගය කුමක් ද?",qp:"මෙම ඉලක්කම පිහිටන ස්ථානයේ නම කුමක් ද?",qz:"මෙම ඉලක්කම අයත් කලාපය කුමක් ද?",qb:"මෙම ඉලක්කම් සියල්ල එක් වරක් යොදා ලිවිය හැකි විශාලම සංඛ්‍යාව සාදන්න.",
- qw:(p,d)=>`${p.replace(/ස්ථානය$/,"ස්ථානයේ")} ${d} ඉලක්කම ඇති සංඛ්‍යාව තෝරන්න.`,
- ok:"නිවැරදියි!",no:"වැරදියි",ans:"නිවැරදි පිළිතුර:",next:"ඊළඟ",fin:"ප්‍රතිඵල බලන්න",chk:"පරීක්ෂා කරන්න",clr:"මකන්න",sc:"ලකුණු",qn:"ප්‍රශ්නය",
- yours:"ඔබගේ ලකුණු",again:"නැවත සෙල්ලම් කරන්න",home:"මට්ටම වෙනස් කරන්න",best:"හොඳම",
- tb:"විශාලම ඉලක්කම් ඉහළම ස්ථානවලට යොදන්න.",msg:["නැවත උත්සාහ කරමු!","හොඳයි! තව ටිකක් පුහුණු වෙමු.","ඉතා හොඳයි!","විශිෂ්ටයි! ඔබ සංඛ්‍යා කලාප දනී."]},
-en:{t1:"Place Value Quest",t2:"Read big numbers one zone at a time.",lv:["Up to thousands","Up to millions","Up to billions"],ex:["4 – 6 digits","7 – 9 digits","10 – 12 digits"],start:"Start",
- qv:"What value does the underlined digit represent?",qp:"Which place is the marked digit in?",qz:"Which zone is the marked digit in?",qb:"Use every digit once to make the biggest number you can.",
- qw:(p,d)=>`Which number has ${d} in the ${p} place?`,
- ok:"Correct!",no:"Not quite",ans:"Answer:",next:"Next",fin:"See results",chk:"Check",clr:"Clear",sc:"Score",qn:"Question",
- yours:"Your score",again:"Play again",home:"Change level",best:"Best",
- tb:"Put the biggest digits in the highest places.",msg:["Try again – you’ll get there!","Good effort. A little more practice.","Great work!","Brilliant! You know your number zones."]}};
-const ZC=["z0","z1","z2","z3"];
-let lang="si",level=0,qi=0,score=0,streak=0,cur=null,seq=[],built=[];
-const tx=()=>TX[lang];
-const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
-const fmt=s=>String(s).replace(/\B(?=(\d{3})+(?!\d))/g," ");
-const pn=k=>lang==="si"?PS[k]:PE[k];
-const zn=z=>lang==="si"?ZS[z]:ZE[z];
-const RANGE=[[4,6],[7,9],[10,12]];
+/* =========================================================
+   🔧 FIREBASE CONFIG – REPLACE WITH YOUR PROJECT
+   =========================================================
+   1. Go to https://console.firebase.google.com
+   2. Create a project (or use existing)
+   3. Add a Web app → copy the config object
+   4. Enable Authentication → Sign-in method → Anonymous + Google
+   5. Create Firestore Database (start in test mode for now)
+   6. Paste your config below
+*/
+const firebaseConfig = {
+    apiKey: "AIzaSyDQwfltzxsEyAexs7aDrpqid6_beCeeGcI",
+    authDomain: "maths-e8000.firebaseapp.com",
+    projectId: "maths-e8000",
+    storageBucket: "maths-e8000.firebasestorage.app",
+    messagingSenderId: "597693692332",
+    appId: "1:597693692332:web:f24ee28e5c183f2bf7e209",
+    measurementId: "G-R7Q8NF7LBT"
+  };
+// Set to true only after you paste a real config
+const FIREBASE_READY = firebaseConfig.apiKey !== "YOUR_API_KEY";
 
-function tiles(s,hi=-1){
-  const L=s.length,groups=[];
-  for(let end=L;end>0;end-=3)groups.unshift([Math.max(0,end-3),end]);
-  return `<div class="num">`+groups.map(([a,b])=>{
-    const z=Math.floor((L-b)/3);
-    let h="";for(let i=a;i<b;i++)h+=`<span class="d ${ZC[z]}${i===hi?" hi":""}">${s[i]}</span>`;
-    return `<div class="grp">${h}</div>`}).join("")+`</div>`;
+/* =========================================================
+   SHARED STATE
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = "numberzone-v1";
+
+let app, auth, db;
+let currentUser = null;          // Firebase user
+let data = loadLocal();          // local progress cache
+let lang = data.lang || "si";
+let playerName = data.playerName || "";
+let level = 0;
+let syncing = false;
+
+function loadLocal() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+  catch (e) { return {}; }
 }
-function genNum(L){let s=String(rnd(1,9));for(let i=1;i<L;i++)s+=rnd(0,9);return s}
-function pick(arr,n){return shuf(arr).slice(0,n)}
-function mkOpts(correct,others){const o=[correct,...others];return shuf(o.map((l,i)=>({l,c:i===0})))}
-
-function makeQ(type){
-  const [lo,hi]=RANGE[level];
-  if(type==="build"){
-    const n=level===0?rnd(4,5):level===1?rnd(6,7):rnd(8,9);
-    let ds;do{ds=Array.from({length:n},()=>rnd(0,9))}while(new Set(ds).size<n-1||ds.every(x=>x===0));
-    const target=ds.slice().sort((a,b)=>b-a).join("");
-    return{type,ds,target,q:tx().qb};
-  }
-  const L=rnd(lo,hi);
-  if(type==="which"){
-    const d=rnd(1,9),k=rnd(0,L-1);
-    const mk=kk=>{let s="";for(let i=0;i<L;i++){const pl=L-1-i;let c;
-      if(pl===kk)c=d;else{do{c=rnd(i===0?1:0,9)}while(c===d)}s+=c}return s};
-    const right=mk(k),set=new Set([right]);
-    const ks=pick([...Array(L).keys()].filter(x=>x!==k),Math.min(3,L-1));
-    const outs=[];
-    ks.forEach(kk=>{
-      // d at place kk only, never at place k
-      let s;do{s="";for(let i=0;i<L;i++){const pl=L-1-i;let c;
-        if(pl===kk)c=d;else{do{c=rnd(i===0?1:0,9)}while(c===d)}s+=c}}while(set.has(s));
-      set.add(s);outs.push(s)});
-    return{type,q:tx().qw(pn(k),d),opts:mkOpts(fmt(right),outs.map(fmt)),ex:`${d} → ${pn(k)}`,ans:fmt(right),L};
-  }
-  // value / place / zone share a number
-  let s,pos,k,d;
-  do{s=genNum(L);pos=rnd(0,L-1);d=+s[pos]}while(d===0);
-  k=L-1-pos;const val=d*10**k;
-  const ex=`${d} → ${pn(k)} → ${fmt(val)}`;
-  if(type==="value"){
-    const ks=pick([...Array(L).keys()].filter(x=>x!==k),3);
-    return{type,s,pos,q:tx().qv,opts:mkOpts(fmt(val),ks.map(x=>fmt(d*10**x))),ex,ans:fmt(val)};
-  }
-  if(type==="place"){
-    const ks=pick([...Array(L).keys()].filter(x=>x!==k),3);
-    return{type,s,pos,q:tx().qp,opts:mkOpts(pn(k),ks.map(pn)),ex,ans:pn(k)};
-  }
-  const z=Math.floor(k/3),zs=pick([...Array(Math.floor((L-1)/3)+1).keys()].filter(x=>x!==z),3);
-  return{type:"zone",s,pos,q:tx().qz,opts:mkOpts(zn(z),zs.map(zn)),ex:`${d} → ${pn(k)} → ${zn(z)}`,ans:zn(z)};
+function saveLocal() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
 }
 
-function show(id){["home","game","end"].forEach(x=>$(x).classList.toggle("hide",x!==id))}
-function ui(){
-  const t=tx();document.documentElement.lang=lang==="si"?"si":"en";
-  $("t1").textContent=t.t1;$("t2").textContent=t.t2;$("start").textContent=t.start;
-  $("lsi").setAttribute("aria-pressed",lang==="si");$("len").setAttribute("aria-pressed",lang==="en");
-  $("lv").innerHTML=t.lv.map((n,i)=>`<button aria-pressed="${i===level}" data-l="${i}"><span class="bar">${["z0","z1","z2","z3"].slice(0,i+2).map(z=>`<i class="${z}"></i>`).join("")}</span><span>${n}<small>${t.ex[i]}</small></span></button>`).join("");
-  $("lv").querySelectorAll("button").forEach(b=>b.onclick=()=>{level=+b.dataset.l;ui()});
-  $("again").textContent=t.again;$("home2").textContent=t.home;
-  try{const b=localStorage.getItem("pvq-best-"+level);$("best").textContent=b?`${t.best}: ${b}/100`:""}catch(e){$("best").textContent=""}
+/* =========================================================
+   TRANSLATIONS
+   ========================================================= */
+const TX = {
+  si: {
+    t1: "Number Zone",
+    t2: "සංඛ්‍යා කලාප සමඟ සෙල්ලම් කරමු",
+    gamesTitle: "ක්‍රීඩා",
+    dashTitle: "ඔබගේ ප්‍රගතිය",
+    dashSub: "ලකුණු සහ තරු",
+    progressTitle: "ක්‍රීඩා අනුව",
+    playFromDash: "ක්‍රීඩා කරන්න",
+    namePh: "ඔබේ නම (විකල්ප)",
+    totalStars: "තරු",
+    totalScore: "ලකුණු",
+    gamesPlayed: "ක්‍රීඩා",
+    best: "හොඳම",
+    noData: "තවම ක්‍රීඩා කර නැත",
+    noDataHint: "ක්‍රීඩාවක් තෝරා ආරම්භ කරන්න!",
+    coming: "ඉක්මනින්",
+    play: "සෙල්ලම් කරන්න",
+    back: "ආපසු",
+    guest: "අමුත්තා",
+    signedIn: "සම්බන්ධයි",
+    offline: "අන්තර්ජාලය නැත",
+    syncOn: "සමමුහුර්ත වේ",
+    syncOff: "දේශීය පමණි",
+    signInGoogle: "Google සමඟ",
+    signOut: "ඉවත් වන්න",
+    continueGuest: "අමුත්තා ලෙස",
+    saveOk: "සුරකින ලදී",
+    syncOk: "උපාංග අතර සමමුහුර්ත විය",
+    configNeeded: "Firebase සකසන්න",
+
+    pvTitle: "ස්ථානීය අගය",
+    pvSub: "සංඛ්‍යා කලාප සමඟ සෙල්ලම් කරමු",
+    lv: ["දහස් කලාපය දක්වා", "මිලියන කලාපය දක්වා", "බිලියන කලාපය දක්වා"],
+    ex: ["ඉලක්කම් 4 – 6", "ඉලක්කම් 7 – 9", "ඉලක්කම් 10 – 12"],
+    start: "ආරම්භ කරන්න",
+    qv: "යටින් ඉරක් ඇඳ ඇති ඉලක්කමේ නිරූපිත අගය කුමක් ද?",
+    qp: "මෙම ඉලක්කම පිහිටන ස්ථානයේ නම කුමක් ද?",
+    qz: "මෙම ඉලක්කම අයත් කලාපය කුමක් ද?",
+    qb: "මෙම ඉලක්කම් සියල්ල එක් වරක් යොදා ලිවිය හැකි විශාලම සංඛ්‍යාව සාදන්න.",
+    qw: (p, d) => `${p.replace(/ස්ථානය$/, "ස්ථානයේ")} ${d} ඉලක්කම ඇති සංඛ්‍යාව තෝරන්න.`,
+    ok: "නිවැරදියි!",
+    no: "වැරදියි",
+    ans: "නිවැරදි පිළිතුර:",
+    next: "ඊළඟ",
+    fin: "ප්‍රතිඵල බලන්න",
+    chk: "පරීක්ෂා කරන්න",
+    clr: "මකන්න",
+    sc: "ලකුණු",
+    qn: "ප්‍රශ්නය",
+    yours: "ඔබගේ ලකුණු",
+    again: "නැවත සෙල්ලම් කරන්න",
+    home: "මට්ටම වෙනස් කරන්න",
+    tb: "විශාලම ඉලක්කම් ඉහළම ස්ථානවලට යොදන්න.",
+    msg: ["නැවත උත්සාහ කරමු!", "හොඳයි! තව ටිකක් පුහුණු වෙමු.", "ඉතා හොඳයි!", "විශිෂ්ටයි! ඔබ සංඛ්‍යා කලාප දනී."],
+
+    g2Title: "අංක බන්ධන",
+    g2Desc: "සංඛ්‍යා එකතු කිරීමේ මාර්ග සොයන්න",
+    g3Title: "භාග",
+    g3Desc: "භාග හඳුනාගෙන සංසන්දනය කරන්න",
+    g4Title: "පැනීම් ගණන්",
+    g4Desc: "2, 5, 10 ගණන් කරමින් ඉදිරියට"
+  },
+  en: {
+    t1: "Number Zone",
+    t2: "Play with number zones & place value",
+    gamesTitle: "Games",
+    dashTitle: "Your Progress",
+    dashSub: "Scores and stars",
+    progressTitle: "By Game",
+    playFromDash: "Play a game",
+    namePh: "Your name (optional)",
+    totalStars: "Stars",
+    totalScore: "Score",
+    gamesPlayed: "Games",
+    best: "Best",
+    noData: "No games played yet",
+    noDataHint: "Pick a game and start playing!",
+    coming: "Coming soon",
+    play: "Play",
+    back: "Back",
+    guest: "Guest",
+    signedIn: "Signed in",
+    offline: "Offline",
+    syncOn: "Syncing across devices",
+    syncOff: "Local only",
+    signInGoogle: "Google",
+    signOut: "Sign out",
+    continueGuest: "Continue as Guest",
+    saveOk: "Saved",
+    syncOk: "Synced across devices",
+    configNeeded: "Set up Firebase",
+
+    pvTitle: "Place Value Quest",
+    pvSub: "Read big numbers one zone at a time",
+    lv: ["Up to thousands", "Up to millions", "Up to billions"],
+    ex: ["4 – 6 digits", "7 – 9 digits", "10 – 12 digits"],
+    start: "Start",
+    qv: "What value does the underlined digit represent?",
+    qp: "Which place is the marked digit in?",
+    qz: "Which zone is the marked digit in?",
+    qb: "Use every digit once to make the biggest number you can.",
+    qw: (p, d) => `Which number has ${d} in the ${p} place?`,
+    ok: "Correct!",
+    no: "Not quite",
+    ans: "Answer:",
+    next: "Next",
+    fin: "See results",
+    chk: "Check",
+    clr: "Clear",
+    sc: "Score",
+    qn: "Question",
+    yours: "Your score",
+    again: "Play again",
+    home: "Change level",
+    tb: "Put the biggest digits in the highest places.",
+    msg: ["Try again – you’ll get there!", "Good effort. A little more practice.", "Great work!", "Brilliant! You know your number zones."],
+
+    g2Title: "Number Bonds",
+    g2Desc: "Find different ways to make a number",
+    g3Title: "Fractions",
+    g3Desc: "Identify and compare fractions",
+    g4Title: "Skip Counting",
+    g4Desc: "Count by 2s, 5s and 10s"
+  }
+};
+
+const PS = ["ඒකස්ථානය","දහයස්ථානය","සියස්ථානය","දහස්ථානය","දස දහස්ථානය","සිය දහස්ථානය","මිලියනස්ථානය","දස මිලියනස්ථානය","සිය මිලියනස්ථානය","බිලියනස්ථානය","දස බිලියනස්ථානය","සිය බිලියනස්ථානය"];
+const PE = ["ones","tens","hundreds","thousands","ten thousands","hundred thousands","millions","ten millions","hundred millions","billions","ten billions","hundred billions"];
+const ZS = ["ඒකක කලාපය","දහස් කලාපය","මිලියන කලාපය","බිලියන කලාපය"];
+const ZE = ["Units zone","Thousands zone","Millions zone","Billions zone"];
+const ZC = ["z0","z1","z2","z3"];
+
+const tx = () => TX[lang];
+const pn = k => lang === "si" ? PS[k] : PE[k];
+const zn = z => lang === "si" ? ZS[z] : ZE[z];
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+function toast(msg, ms = 2200) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("show"), ms);
 }
-function startGame(){
-  const base=["value","value","value","place","place","which","which","build","build",level>0?"zone":"value"];
-  seq=shuf(base);qi=0;score=0;streak=0;
-  $("leg").innerHTML=[0,1,2,3].slice(0,level+2).map(z=>`<span class="${ZC[z]}">${zn(z)}</span>`).join("");
-  show("game");nextQ();
+
+/* =========================================================
+   FIREBASE INIT + AUTH
+   ========================================================= */
+async function initFirebase() {
+  if (!FIREBASE_READY) {
+    updateAuthUI();
+    return;
+  }
+  try {
+    app = firebase.initializeApp(firebaseConfig);
+    auth = firebase.auth();
+    db = firebase.firestore();
+
+    // Prefer persistent auth
+    await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+
+    auth.onAuthStateChanged(async (user) => {
+      currentUser = user;
+      if (user) {
+        await loadCloudProgress();
+      }
+      updateAuthUI();
+      ui();
+    });
+
+    // Auto anonymous sign-in if nobody is signed in
+    if (!auth.currentUser) {
+      await auth.signInAnonymously();
+    }
+  } catch (err) {
+    console.error("Firebase init error:", err);
+    toast("Firebase error – using local only");
+    updateAuthUI();
+  }
 }
-function nextQ(){
-  const t=tx();cur=makeQ(seq[qi]);built=[];
-  $("hq").textContent=`${t.qn} ${qi+1}/10`;$("hs").textContent=`${t.sc}: ${score}${streak>=3?" 🔥":""}`;
-  $("pb").style.width=(qi/10*100)+"%";$("fb").classList.add("hide");$("q").textContent=cur.q;
-  const body=$("body");
-  if(cur.type==="build"){
-    $("mat").innerHTML=tiles(cur.ds.join(""));
+
+function updateAuthUI() {
+  const t = tx();
+  const nameEl = $("authName");
+  const statusEl = $("authStatus");
+  const actions = $("authActions");
+  const avatar = $("avatar");
+
+  if (!FIREBASE_READY) {
+    nameEl.textContent = t.configNeeded;
+    statusEl.innerHTML = `<span class="sync-dot off"></span>${t.syncOff}`;
+    actions.innerHTML = "";
+    avatar.textContent = "!";
+    return;
+  }
+
+  if (!currentUser) {
+    nameEl.textContent = t.guest;
+    statusEl.innerHTML = `<span class="sync-dot off"></span>${t.syncOff}`;
+    actions.innerHTML = `<button class="primary" id="btnGoogle">${t.signInGoogle}</button>`;
+    avatar.textContent = "?";
+    $("btnGoogle") && ($("btnGoogle").onclick = signInWithGoogle);
+    return;
+  }
+
+  const isAnon = currentUser.isAnonymous;
+  const display = playerName || currentUser.displayName || (isAnon ? t.guest : currentUser.email?.split("@")[0] || t.guest);
+  nameEl.textContent = display;
+  avatar.textContent = (display[0] || "?").toUpperCase();
+
+  if (isAnon) {
+    statusEl.innerHTML = `<span class="sync-dot"></span>${t.syncOn} · ${t.guest}`;
+    actions.innerHTML = `<button class="primary" id="btnGoogle">${t.signInGoogle}</button>`;
+    $("btnGoogle") && ($("btnGoogle").onclick = signInWithGoogle);
+  } else {
+    statusEl.innerHTML = `<span class="sync-dot"></span>${t.signedIn}`;
+    actions.innerHTML = `<button id="btnOut">${t.signOut}</button>`;
+    $("btnOut") && ($("btnOut").onclick = signOut);
+  }
+}
+
+async function signInWithGoogle() {
+  if (!FIREBASE_READY) return;
+  try {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    // If currently anonymous, link instead of replacing (keeps progress)
+    if (currentUser && currentUser.isAnonymous) {
+      await currentUser.linkWithPopup(provider);
+    } else {
+      await auth.signInWithPopup(provider);
+    }
+    toast(tx().syncOk);
+  } catch (err) {
+    // Common: account-exists-with-different-credential or popup blocked
+    if (err.code === "auth/credential-already-in-use" || err.code === "auth/email-already-in-use") {
+      // Fallback: just sign in with Google (progress of that account will load)
+      try {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        await auth.signInWithPopup(provider);
+      } catch (e2) {
+        console.error(e2);
+        toast("Sign-in failed");
+      }
+    } else {
+      console.error(err);
+      toast("Sign-in failed");
+    }
+  }
+}
+
+async function signOut() {
+  if (!FIREBASE_READY) return;
+  try {
+    await auth.signOut();
+    // Immediately create a new anonymous session so the app keeps working
+    await auth.signInAnonymously();
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+/* =========================================================
+   CLOUD PROGRESS (Firestore)
+   ========================================================= */
+async function loadCloudProgress() {
+  if (!FIREBASE_READY || !currentUser || !db) return;
+  try {
+    const ref = db.collection("users").doc(currentUser.uid);
+    const snap = await ref.get();
+    if (snap.exists) {
+      const cloud = snap.data();
+      // Merge: take the higher best scores
+      if (cloud.placeValue) {
+        if (!data.placeValue) data.placeValue = { best: [0,0,0], stars: 0, plays: 0 };
+        const localBest = data.placeValue.best || [0,0,0];
+        const cloudBest = cloud.placeValue.best || [0,0,0];
+        data.placeValue.best = localBest.map((v, i) => Math.max(v || 0, cloudBest[i] || 0));
+        data.placeValue.plays = Math.max(data.placeValue.plays || 0, cloud.placeValue.plays || 0);
+        recalcStars();
+      }
+      if (cloud.playerName && !playerName) {
+        playerName = cloud.playerName;
+        data.playerName = playerName;
+      }
+      if (cloud.lang) {
+        lang = cloud.lang;
+        data.lang = lang;
+      }
+      saveLocal();
+    } else {
+      // First time – push local data up
+      await saveCloudProgress();
+    }
+  } catch (err) {
+    console.warn("Cloud load failed (offline?)", err);
+  }
+}
+
+async function saveCloudProgress() {
+  if (!FIREBASE_READY || !currentUser || !db) return;
+  try {
+    const ref = db.collection("users").doc(currentUser.uid);
+    await ref.set({
+      placeValue: data.placeValue || { best: [0,0,0], stars: 0, plays: 0 },
+      playerName: playerName || "",
+      lang: lang,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+  } catch (err) {
+    console.warn("Cloud save failed", err);
+  }
+}
+
+function recalcStars() {
+  if (!data.placeValue) return;
+  const b = data.placeValue.best || [0,0,0];
+  data.placeValue.stars =
+    (b[0] >= 90 ? 3 : b[0] >= 70 ? 2 : b[0] >= 40 ? 1 : 0) +
+    (b[1] >= 90 ? 3 : b[1] >= 70 ? 2 : b[1] >= 40 ? 1 : 0) +
+    (b[2] >= 90 ? 3 : b[2] >= 70 ? 2 : b[2] >= 40 ? 1 : 0);
+}
+
+/* =========================================================
+   UI HELPERS
+   ========================================================= */
+function show(id) {
+  ["home", "dashboard", "pvHome", "game", "end"].forEach(x => {
+    $(x).classList.toggle("hide", x !== id);
+  });
+  $("navHome").classList.toggle("active", id === "home" || id === "pvHome");
+  $("navDash").classList.toggle("active", id === "dashboard");
+}
+
+function ui() {
+  const t = tx();
+  document.documentElement.lang = lang === "si" ? "si" : "en";
+
+  $("lsi").setAttribute("aria-pressed", lang === "si");
+  $("len").setAttribute("aria-pressed", lang === "en");
+
+  $("t1").textContent = t.t1;
+  $("t2").textContent = t.t2;
+  $("gamesTitle").textContent = t.gamesTitle;
+  $("playerName").placeholder = t.namePh;
+  $("playerName").value = playerName;
+
+  $("dashTitle").textContent = t.dashTitle;
+  $("dashSub").textContent = playerName ? playerName : t.dashSub;
+  $("progressTitle").textContent = t.progressTitle;
+  $("playFromDash").textContent = t.playFromDash;
+
+  $("pvTitle").textContent = t.pvTitle;
+  $("pvSub").textContent = t.pvSub;
+  $("startPV").textContent = t.start;
+  $("backFromPV").textContent = "← " + t.back;
+
+  $("again").textContent = t.again;
+  $("home2").textContent = t.home;
+
+  updateAuthUI();
+  renderGameList();
+  renderDashboard();
+  renderLevelSelect();
+}
+
+/* =========================================================
+   GAME LIST + DASHBOARD
+   ========================================================= */
+function renderGameList() {
+  const t = tx();
+  const pv = data.placeValue || {};
+  const best = Math.max(0, ...(pv.best || [0,0,0]));
+  const stars = pv.stars || 0;
+
+  const games = [
+    { id: "placeValue", icon: "🔢", title: t.pvTitle, desc: t.pvSub,
+      meta: best ? `${t.best}: ${best}/100 · ★ ${stars}` : t.play, locked: false },
+    { id: "bonds", icon: "➕", title: t.g2Title, desc: t.g2Desc, meta: t.coming, locked: true },
+    { id: "fractions", icon: "🍕", title: t.g3Title, desc: t.g3Desc, meta: t.coming, locked: true },
+    { id: "skip", icon: "⏭️", title: t.g4Title, desc: t.g4Desc, meta: t.coming, locked: true }
+  ];
+
+  $("gameList").innerHTML = games.map(g => `
+    <button class="game-card ${g.locked ? "locked" : ""}" data-id="${g.id}" ${g.locked ? "disabled" : ""}>
+      <div class="icon">${g.icon}</div>
+      <div>
+        <h3>${g.title}</h3>
+        <p>${g.desc}</p>
+        <div class="meta">
+          ${g.locked ? `<span class="badge soon">${t.coming}</span>` : `<span class="badge">${g.meta}</span>`}
+        </div>
+      </div>
+    </button>
+  `).join("");
+
+  $("gameList").querySelectorAll(".game-card:not(.locked)").forEach(btn => {
+    btn.onclick = () => { if (btn.dataset.id === "placeValue") show("pvHome"); };
+  });
+}
+
+function renderDashboard() {
+  const t = tx();
+  const pv = data.placeValue || { best: [0,0,0], stars: 0, plays: 0 };
+  const totalStars = pv.stars || 0;
+  const totalScore = (pv.best || [0,0,0]).reduce((a, b) => a + b, 0);
+  const plays = pv.plays || 0;
+
+  $("statsRow").innerHTML = `
+    <div class="stat"><div class="num">${totalStars}</div><div class="lbl">${t.totalStars}</div></div>
+    <div class="stat"><div class="num">${totalScore}</div><div class="lbl">${t.totalScore}</div></div>
+    <div class="stat"><div class="num">${plays}</div><div class="lbl">${t.gamesPlayed}</div></div>
+  `;
+
+  const items = [];
+  for (let i = 0; i < 3; i++) {
+    const score = (pv.best && pv.best[i]) || 0;
+    const stars = score >= 90 ? 3 : score >= 70 ? 2 : score >= 40 ? 1 : 0;
+    items.push({ name: `${t.pvTitle} · ${t.lv[i]}`, score, stars, max: 100 });
+  }
+
+  if (items.every(x => x.score === 0)) {
+    $("progressList").innerHTML = `
+      <div class="empty">
+        <div class="emoji">🎮</div>
+        <div>${t.noData}</div>
+        <div style="font-size:.9rem;margin-top:4px">${t.noDataHint}</div>
+      </div>`;
+  } else {
+    $("progressList").innerHTML = items.map(it => `
+      <div class="prog-item">
+        <div class="head">
+          <span class="name">${it.name}</span>
+          <span class="score">${it.score}/${it.max}</span>
+        </div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${it.score}%"></div></div>
+        <div class="stars-sm" style="margin-top:4px">${"★".repeat(it.stars)}${"☆".repeat(3 - it.stars)}</div>
+      </div>
+    `).join("");
+  }
+}
+
+function renderLevelSelect() {
+  const t = tx();
+  const pv = data.placeValue || {};
+  $("lv").innerHTML = t.lv.map((n, i) => {
+    const best = (pv.best && pv.best[i]) || 0;
+    return `
+      <button aria-pressed="${i === level}" data-l="${i}">
+        <span class="bar">${["z0","z1","z2","z3"].slice(0, i + 2).map(z => `<i class="${z}"></i>`).join("")}</span>
+        <span>${n}<small>${t.ex[i]}${best ? ` · ${t.best} ${best}` : ""}</small></span>
+      </button>`;
+  }).join("");
+
+  $("lv").querySelectorAll("button").forEach(b => {
+    b.onclick = () => { level = +b.dataset.l; renderLevelSelect(); };
+  });
+}
+
+/* =========================================================
+   PLACE VALUE GAME
+   ========================================================= */
+const RANGE = [[4,6],[7,9],[10,12]];
+let qi = 0, score = 0, streak = 0, cur = null, seq = [], built = [];
+
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmt = s => String(s).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+
+function tiles(s, hi = -1) {
+  const L = s.length, groups = [];
+  for (let end = L; end > 0; end -= 3) groups.unshift([Math.max(0, end - 3), end]);
+  return `<div class="num">` + groups.map(([a, b]) => {
+    const z = Math.floor((L - b) / 3);
+    let h = "";
+    for (let i = a; i < b; i++) h += `<span class="d ${ZC[z]}${i === hi ? " hi" : ""}">${s[i]}</span>`;
+    return `<div class="grp">${h}</div>`;
+  }).join("") + `</div>`;
+}
+
+function genNum(L) {
+  let s = String(rnd(1, 9));
+  for (let i = 1; i < L; i++) s += rnd(0, 9);
+  return s;
+}
+function pick(arr, n) { return shuf(arr).slice(0, n); }
+function mkOpts(correct, others) {
+  const o = [correct, ...others];
+  return shuf(o.map((l, i) => ({ l, c: i === 0 })));
+}
+
+function makeQ(type) {
+  const [lo, hi] = RANGE[level];
+  if (type === "build") {
+    const n = level === 0 ? rnd(4, 5) : level === 1 ? rnd(6, 7) : rnd(8, 9);
+    let ds;
+    do { ds = Array.from({ length: n }, () => rnd(0, 9)); }
+    while (new Set(ds).size < n - 1 || ds.every(x => x === 0));
+    const target = ds.slice().sort((a, b) => b - a).join("");
+    return { type, ds, target, q: tx().qb };
+  }
+  const L = rnd(lo, hi);
+  if (type === "which") {
+    const d = rnd(1, 9), k = rnd(0, L - 1);
+    const mk = kk => {
+      let s = "";
+      for (let i = 0; i < L; i++) {
+        const pl = L - 1 - i;
+        let c;
+        if (pl === kk) c = d;
+        else { do { c = rnd(i === 0 ? 1 : 0, 9); } while (c === d); }
+        s += c;
+      }
+      return s;
+    };
+    const right = mk(k);
+    const set = new Set([right]);
+    const ks = pick([...Array(L).keys()].filter(x => x !== k), Math.min(3, L - 1));
+    const outs = [];
+    ks.forEach(kk => {
+      let s;
+      do {
+        s = "";
+        for (let i = 0; i < L; i++) {
+          const pl = L - 1 - i;
+          let c;
+          if (pl === kk) c = d;
+          else { do { c = rnd(i === 0 ? 1 : 0, 9); } while (c === d); }
+          s += c;
+        }
+      } while (set.has(s));
+      set.add(s);
+      outs.push(s);
+    });
+    return { type, q: tx().qw(pn(k), d), opts: mkOpts(fmt(right), outs.map(fmt)), ex: `${d} → ${pn(k)}`, ans: fmt(right), L };
+  }
+
+  let s, pos, k, d;
+  do { s = genNum(L); pos = rnd(0, L - 1); d = +s[pos]; } while (d === 0);
+  k = L - 1 - pos;
+  const val = d * 10 ** k;
+  const ex = `${d} → ${pn(k)} → ${fmt(val)}`;
+
+  if (type === "value") {
+    const ks = pick([...Array(L).keys()].filter(x => x !== k), 3);
+    return { type, s, pos, q: tx().qv, opts: mkOpts(fmt(val), ks.map(x => fmt(d * 10 ** x))), ex, ans: fmt(val) };
+  }
+  if (type === "place") {
+    const ks = pick([...Array(L).keys()].filter(x => x !== k), 3);
+    return { type, s, pos, q: tx().qp, opts: mkOpts(pn(k), ks.map(pn)), ex, ans: pn(k) };
+  }
+  const z = Math.floor(k / 3);
+  const zs = pick([...Array(Math.floor((L - 1) / 3) + 1).keys()].filter(x => x !== z), 3);
+  return { type: "zone", s, pos, q: tx().qz, opts: mkOpts(zn(z), zs.map(zn)), ex: `${d} → ${pn(k)} → ${zn(z)}`, ans: zn(z) };
+}
+
+function startGame() {
+  const base = ["value","value","value","place","place","which","which","build","build", level > 0 ? "zone" : "value"];
+  seq = shuf(base);
+  qi = 0; score = 0; streak = 0;
+  $("leg").innerHTML = [0,1,2,3].slice(0, level + 2).map(z => `<span class="${ZC[z]}">${zn(z)}</span>`).join("");
+  show("game");
+  nextQ();
+}
+
+function nextQ() {
+  const t = tx();
+  cur = makeQ(seq[qi]);
+  built = [];
+  $("hq").textContent = `${t.qn} ${qi + 1}/10`;
+  $("hs").textContent = `${t.sc}: ${score}${streak >= 3 ? " 🔥" : ""}`;
+  $("pb").style.width = (qi / 10 * 100) + "%";
+  $("fb").classList.add("hide");
+  $("q").textContent = cur.q;
+  const body = $("body");
+
+  if (cur.type === "build") {
+    $("mat").innerHTML = tiles(cur.ds.join(""));
     drawBuild();
-  }else{
-    $("mat").innerHTML=cur.s?tiles(cur.s,cur.pos):`<div class="sub" style="margin:0">&nbsp;</div>`;
-    body.innerHTML=`<div class="opts">`+cur.opts.map((o,i)=>`<button data-i="${i}">${o.l}</button>`).join("")+`</div>`;
-    body.querySelectorAll("button").forEach(b=>b.onclick=()=>pickOpt(+b.dataset.i));
+  } else {
+    $("mat").innerHTML = cur.s ? tiles(cur.s, cur.pos) : `<div class="sub" style="margin:0">&nbsp;</div>`;
+    body.innerHTML = `<div class="opts">` + cur.opts.map((o, i) => `<button data-i="${i}">${o.l}</button>`).join("") + `</div>`;
+    body.querySelectorAll("button").forEach(b => b.onclick = () => pickOpt(+b.dataset.i));
   }
 }
-function drawBuild(){
-  const t=tx(),n=cur.ds.length;
-  const used=built.map(b=>b.i);
-  $("body").innerHTML=`<div class="ans">${built.length?fmt(built.map(b=>b.d).join("")):"…"}</div>
-  <div class="pad">${cur.ds.map((d,i)=>`<button data-i="${i}" ${used.includes(i)?"disabled":""}>${d}</button>`).join("")}</div>
-  <div class="row"><button id="clr">${t.clr}</button><button class="p" id="chk" ${built.length<n?"disabled":""}>${t.chk}</button></div>`;
-  $("body").querySelectorAll(".pad button").forEach(b=>b.onclick=()=>{built.push({i:+b.dataset.i,d:cur.ds[+b.dataset.i]});drawBuild()});
-  $("clr").onclick=()=>{built=[];drawBuild()};
-  $("chk").onclick=()=>{const g=built.map(b=>b.d).join("");finish(g===cur.target,fmt(cur.target),tx().tb)};
+
+function drawBuild() {
+  const t = tx(), n = cur.ds.length;
+  const used = built.map(b => b.i);
+  $("body").innerHTML = `
+    <div class="ans">${built.length ? fmt(built.map(b => b.d).join("")) : "…"}</div>
+    <div class="pad">${cur.ds.map((d, i) => `<button data-i="${i}" ${used.includes(i) ? "disabled" : ""}>${d}</button>`).join("")}</div>
+    <div class="row">
+      <button id="clr">${t.clr}</button>
+      <button class="p" id="chk" ${built.length < n ? "disabled" : ""}>${t.chk}</button>
+    </div>`;
+  $("body").querySelectorAll(".pad button").forEach(b => {
+    b.onclick = () => { built.push({ i: +b.dataset.i, d: cur.ds[+b.dataset.i] }); drawBuild(); };
+  });
+  $("clr").onclick = () => { built = []; drawBuild(); };
+  $("chk").onclick = () => {
+    const g = built.map(b => b.d).join("");
+    finish(g === cur.target, fmt(cur.target), tx().tb);
+  };
 }
-function pickOpt(i){
-  const btns=$("body").querySelectorAll("button");
-  btns.forEach((b,j)=>{b.disabled=true;if(cur.opts[j].c)b.classList.add("ok")});
-  if(!cur.opts[i].c)btns[i].classList.add("no");
-  finish(cur.opts[i].c,cur.ans,cur.ex);
+
+function pickOpt(i) {
+  const btns = $("body").querySelectorAll("button");
+  btns.forEach((b, j) => {
+    b.disabled = true;
+    if (cur.opts[j].c) b.classList.add("ok");
+  });
+  if (!cur.opts[i].c) btns[i].classList.add("no");
+  finish(cur.opts[i].c, cur.ans, cur.ex);
 }
-function finish(good,ans,ex){
-  const t=tx();
-  if(cur.type==="build"){$("body").querySelectorAll("button").forEach(b=>b.disabled=true);$("body").querySelector(".ans").textContent=fmt(built.map(b=>b.d).join(""))}
-  if(good){score+=10;streak++}else streak=0;
-  $("hs").textContent=`${t.sc}: ${score}${streak>=3?" 🔥":""}`;
-  const last=qi===9;
-  $("fb").innerHTML=`<b class="${good?"ok":"no"}">${good?t.ok:t.no}</b>${good?"":` ${t.ans} <b>${ans}</b>`}<p>${ex}</p><button class="go" id="nx">${last?t.fin:t.next}</button>`;
+
+function finish(good, ans, ex) {
+  const t = tx();
+  if (cur.type === "build") {
+    $("body").querySelectorAll("button").forEach(b => b.disabled = true);
+    $("body").querySelector(".ans").textContent = fmt(built.map(b => b.d).join(""));
+  }
+  if (good) { score += 10; streak++; } else streak = 0;
+  $("hs").textContent = `${t.sc}: ${score}${streak >= 3 ? " 🔥" : ""}`;
+  const last = qi === 9;
+  $("fb").innerHTML = `
+    <b class="${good ? "ok" : "no"}">${good ? t.ok : t.no}</b>
+    ${good ? "" : ` ${t.ans} <b>${ans}</b>`}
+    <p>${ex}</p>
+    <button class="go" id="nx">${last ? t.fin : t.next}</button>`;
   $("fb").classList.remove("hide");
-  $("nx").onclick=()=>{if(last)results();else{qi++;nextQ()}};
-  $("nx").focus({preventScroll:false});
+  $("nx").onclick = () => { if (last) results(); else { qi++; nextQ(); } };
+  $("nx").focus({ preventScroll: false });
 }
-function results(){
-  const t=tx(),n=score/10,st=n>=9?3:n>=7?2:n>=4?1:0;
-  $("pb").style.width="100%";
-  $("e1").textContent=t.yours;$("e2").textContent=score+"/100";
-  $("e3").textContent="★".repeat(st)+"☆".repeat(3-st);$("e4").textContent=t.msg[st];
-  try{const k="pvq-best-"+level,b=+localStorage.getItem(k)||0;if(score>b)localStorage.setItem(k,score)}catch(e){}
-  ui();show("end");
+
+async function results() {
+  const t = tx();
+  const n = score / 10;
+  const st = n >= 9 ? 3 : n >= 7 ? 2 : n >= 4 ? 1 : 0;
+
+  // Save progress locally + cloud
+  if (!data.placeValue) data.placeValue = { best: [0,0,0], stars: 0, plays: 0 };
+  const pv = data.placeValue;
+  if (!pv.best) pv.best = [0,0,0];
+  if (score > (pv.best[level] || 0)) pv.best[level] = score;
+  pv.plays = (pv.plays || 0) + 1;
+  recalcStars();
+  saveLocal();
+  await saveCloudProgress();
+
+  $("pb").style.width = "100%";
+  $("e1").textContent = t.yours;
+  $("e2").textContent = score + "/100";
+  $("e3").textContent = "★".repeat(st) + "☆".repeat(3 - st);
+  $("e4").textContent = t.msg[st];
+  show("end");
 }
-$("lsi").onclick=()=>{lang="si";ui()};$("len").onclick=()=>{lang="en";ui()};
-$("start").onclick=startGame;$("again").onclick=startGame;$("home2").onclick=()=>{ui();show("home")};
+
+/* =========================================================
+   EVENTS
+   ========================================================= */
+$("lsi").onclick = () => { lang = "si"; data.lang = lang; saveLocal(); saveCloudProgress(); ui(); };
+$("len").onclick = () => { lang = "en"; data.lang = lang; saveLocal(); saveCloudProgress(); ui(); };
+
+$("navHome").onclick = () => { ui(); show("home"); };
+$("navDash").onclick = () => { renderDashboard(); show("dashboard"); };
+
+$("saveName").onclick = () => {
+  playerName = $("playerName").value.trim().slice(0, 20);
+  data.playerName = playerName;
+  saveLocal();
+  saveCloudProgress();
+  ui();
+  toast(tx().saveOk);
+};
+$("playerName").onkeydown = e => { if (e.key === "Enter") $("saveName").click(); };
+
+$("startPV").onclick = startGame;
+$("backFromPV").onclick = () => { ui(); show("home"); };
+$("again").onclick = startGame;
+$("home2").onclick = () => { ui(); show("pvHome"); };
+$("playFromDash").onclick = () => { ui(); show("home"); };
+
+/* =========================================================
+   START
+   ========================================================= */
 ui();
+show("home");
+initFirebase();
 </script>
 </body>
 </html>
