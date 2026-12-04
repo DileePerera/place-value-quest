@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Place Value Quest · ස්ථානීය අගය</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f4fa;--card:#ffffff;--ink:#1f2433;--mute:#5d6578;--line:#d7dce8;--mag:#c4195f;--sun:#f2b41b;--ok:#17803d;--bad:#c0272d;
+--u:#1a4f9c;--th:#c0272d;--mi:#1b7a3d;--bi:#e0700f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151d;--card:#1c212d;--ink:#eef1f8;--mute:#a3abbd;--line:#333b4d;--mag:#ff5c9d;--ok:#4fd083;--bad:#ff7b80;--u:#6aa3f5;--th:#ff7b80;--mi:#4fd083;--bi:#ffa047}}
+:root[data-theme="dark"]{--bg:#12151d;--card:#1c212d;--ink:#eef1f8;--mute:#a3abbd;--line:#333b4d;--mag:#ff5c9d;--ok:#4fd083;--bad:#ff7b80;--u:#6aa3f5;--th:#ff7b80;--mi:#4fd083;--bi:#ffa047}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Sinhala','Lexend',system-ui,sans-serif;font-size:17px;line-height:1.5;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+h1{font-family:'Lexend','Noto Sans Sinhala',sans-serif;font-weight:800;font-size:clamp(1.9rem,7vw,2.6rem);line-height:1.1;margin:8px 0 4px;color:var(--mag)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;color:var(--mute);font:inherit;font-size:.9rem;padding:6px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--mag);color:#fff;font-weight:600}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.sub{color:var(--mute);margin:0 0 18px}
+.lv{display:grid;gap:10px;margin:14px 0}
+.lv button{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:12px 14px;border-radius:14px;cursor:pointer}
+.lv button[aria-pressed="true"]{border-color:var(--mag);box-shadow:0 0 0 3px color-mix(in srgb,var(--mag) 25%,transparent)}
+.lv .bar{display:flex;gap:3px}.lv .bar i{width:14px;height:22px;border-radius:3px;display:block}
+.lv small{color:var(--mute);display:block;font-size:.8rem}
+.go{border:0;background:var(--mag);color:#fff;font:inherit;font-weight:800;font-size:1.1rem;padding:13px 28px;border-radius:14px;cursor:pointer;width:100%}
+.go:disabled{opacity:.4;cursor:default}
+.hud{display:flex;justify-content:space-between;align-items:center;font-size:.95rem;color:var(--mute);margin-bottom:8px}
+.prog{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:12px}.prog i{display:block;height:100%;background:var(--sun);transition:width .3s}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.legend span{font-size:.78rem;color:#fff;padding:2px 10px;border-radius:999px}
+.mat{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 10px;margin-bottom:12px;text-align:center}
+.num{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px}
+.grp{display:flex;gap:3px}
+.d{--t:clamp(1.7rem,6.6vw,2.7rem);width:var(--t);height:calc(var(--t)*1.3);display:flex;align-items:center;justify-content:center;border-radius:7px;color:#fff;font-family:'Lexend',sans-serif;font-weight:700;font-size:calc(var(--t)*.8)}
+.d.hi{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 5px 0 -1px var(--ink)}
+.z0{background:var(--u)}.z1{background:var(--th)}.z2{background:var(--mi)}.z3{background:var(--bi)}
+.q{font-size:1.15rem;font-weight:600;margin:6px 0 12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.opts{grid-template-columns:1fr}}
+.opts button{border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-family:'Lexend','Noto Sans Sinhala',sans-serif;font-weight:500;padding:13px 10px;border-radius:12px;cursor:pointer;min-height:54px}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--card);border:2px solid var(--line)}
+.fb b.ok{color:var(--ok)}.fb b.no{color:var(--bad)}
+.fb p{margin:4px 0 10px;color:var(--mute)}
+.pad{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.pad button{width:54px;height:62px;border:0;border-radius:10px;background:var(--mag);color:#fff;font-family:'Lexend',sans-serif;font-weight:700;font-size:1.6rem;cursor:pointer}
+.pad button:disabled{opacity:.25}
+.ans{min-height:64px;display:flex;align-items:center;justify-content:center;font-family:'Lexend',sans-serif;font-weight:700;font-size:1.8rem;letter-spacing:.06em;border:2px dashed var(--line);border-radius:12px;margin:10px 0}
+.row{display:flex;gap:10px}.row button{flex:1;font:inherit;font-weight:600;border-radius:12px;padding:12px;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.row .p{background:var(--mag);border-color:var(--mag);color:#fff}
+.big{font-family:'Lexend',sans-serif;font-weight:800;font-size:4rem;color:var(--mag);line-height:1;margin:6px 0}
+.stars{font-size:2.4rem;letter-spacing:.2em}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><div class="seg" role="group" aria-label="Language"><button id="lsi" aria-pressed="true">සිංහල</button><button id="len" aria-pressed="false">English</button></div><span id="best" class="sub" style="margin:0"></span></div>
+
+ <section id="home">
+  <h1 id="t1"></h1><p class="sub" id="t2"></p>
+  <div class="lv" id="lv"></div>
+  <button class="go" id="start"></button>
+ </section>
+
+ <section id="game" class="hide">
+  <div class="hud"><span id="hq"></span><span id="hs"></span></div>
+  <div class="prog"><i id="pb"></i></div>
+  <div class="legend" id="leg"></div>
+  <div class="mat" id="mat"></div>
+  <div class="q" id="q"></div>
+  <div id="body"></div>
+  <div id="fb" class="fb hide"></div>
+ </section>
+
+ <section id="end" class="hide" style="text-align:center">
+  <p class="sub" id="e1" style="margin-top:20px"></p>
+  <div class="big" id="e2"></div><div class="stars" id="e3"></div><p id="e4"></p>
+  <div class="row"><button class="p" id="again"></button><button id="home2"></button></div>
+ </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const PS=["ඒකස්ථානය","දහයස්ථානය","සියස්ථානය","දහස්ථානය","දස දහස්ථානය","සිය දහස්ථානය","මිලියනස්ථානය","දස මිලියනස්ථානය","සිය මිලියනස්ථානය","බිලියනස්ථානය","දස බිලියනස්ථානය","සිය බිලියනස්ථානය"];
+const PE=["ones","tens","hundreds","thousands","ten thousands","hundred thousands","millions","ten millions","hundred millions","billions","ten billions","hundred billions"];
+const ZS=["ඒකක කලාපය","දහස් කලාපය","මිලියන කලාපය","බිලියන කලාපය"];
+const ZE=["Units zone","Thousands zone","Millions zone","Billions zone"];
+const TX={
+si:{t1:"ස්ථානීය අගය",t2:"සංඛ්‍යා කලාප සමඟ සෙල්ලම් කරමු",lv:["දහස් කලාපය දක්වා","මිලියන කලාපය දක්වා","බිලියන කලාපය දක්වා"],ex:["ඉලක්කම් 4 – 6","ඉලක්කම් 7 – 9","ඉලක්කම් 10 – 12"],start:"ආරම්භ කරන්න",
+ qv:"යටින් ඉරක් ඇඳ ඇති ඉලක්කමේ නිරූපිත අගය කුමක් ද?",qp:"මෙම ඉලක්කම පිහිටන ස්ථානයේ නම කුමක් ද?",qz:"මෙම ඉලක්කම අයත් කලාපය කුමක් ද?",qb:"මෙම ඉලක්කම් සියල්ල එක් වරක් යොදා ලිවිය හැකි විශාලම සංඛ්‍යාව සාදන්න.",
+ qw:(p,d)=>`${p.replace(/ස්ථානය$/,"ස්ථානයේ")} ${d} ඉලක්කම ඇති සංඛ්‍යාව තෝරන්න.`,
+ ok:"නිවැරදියි!",no:"වැරදියි",ans:"නිවැරදි පිළිතුර:",next:"ඊළඟ",fin:"ප්‍රතිඵල බලන්න",chk:"පරීක්ෂා කරන්න",clr:"මකන්න",sc:"ලකුණු",qn:"ප්‍රශ්නය",
+ yours:"ඔබගේ ලකුණු",again:"නැවත සෙල්ලම් කරන්න",home:"මට්ටම වෙනස් කරන්න",best:"හොඳම",
+ tb:"විශාලම ඉලක්කම් ඉහළම ස්ථානවලට යොදන්න.",msg:["නැවත උත්සාහ කරමු!","හොඳයි! තව ටිකක් පුහුණු වෙමු.","ඉතා හොඳයි!","විශිෂ්ටයි! ඔබ සංඛ්‍යා කලාප දනී."]},
+en:{t1:"Place Value Quest",t2:"Read big numbers one zone at a time.",lv:["Up to thousands","Up to millions","Up to billions"],ex:["4 – 6 digits","7 – 9 digits","10 – 12 digits"],start:"Start",
+ qv:"What value does the underlined digit represent?",qp:"Which place is the marked digit in?",qz:"Which zone is the marked digit in?",qb:"Use every digit once to make the biggest number you can.",
+ qw:(p,d)=>`Which number has ${d} in the ${p} place?`,
+ ok:"Correct!",no:"Not quite",ans:"Answer:",next:"Next",fin:"See results",chk:"Check",clr:"Clear",sc:"Score",qn:"Question",
+ yours:"Your score",again:"Play again",home:"Change level",best:"Best",
+ tb:"Put the biggest digits in the highest places.",msg:["Try again – you’ll get there!","Good effort. A little more practice.","Great work!","Brilliant! You know your number zones."]}};
+const ZC=["z0","z1","z2","z3"];
+let lang="si",level=0,qi=0,score=0,streak=0,cur=null,seq=[],built=[];
+const tx=()=>TX[lang];
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=s=>String(s).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+const pn=k=>lang==="si"?PS[k]:PE[k];
+const zn=z=>lang==="si"?ZS[z]:ZE[z];
+const RANGE=[[4,6],[7,9],[10,12]];
+
+function tiles(s,hi=-1){
+  const L=s.length,groups=[];
+  for(let end=L;end>0;end-=3)groups.unshift([Math.max(0,end-3),end]);
+  return `<div class="num">`+groups.map(([a,b])=>{
+    const z=Math.floor((L-b)/3);
+    let h="";for(let i=a;i<b;i++)h+=`<span class="d ${ZC[z]}${i===hi?" hi":""}">${s[i]}</span>`;
+    return `<div class="grp">${h}</div>`}).join("")+`</div>`;
+}
+function genNum(L){let s=String(rnd(1,9));for(let i=1;i<L;i++)s+=rnd(0,9);return s}
+function pick(arr,n){return shuf(arr).slice(0,n)}
+function mkOpts(correct,others){const o=[correct,...others];return shuf(o.map((l,i)=>({l,c:i===0})))}
+
+function makeQ(type){
+  const [lo,hi]=RANGE[level];
+  if(type==="build"){
+    const n=level===0?rnd(4,5):level===1?rnd(6,7):rnd(8,9);
+    let ds;do{ds=Array.from({length:n},()=>rnd(0,9))}while(new Set(ds).size<n-1||ds.every(x=>x===0));
+    const target=ds.slice().sort((a,b)=>b-a).join("");
+    return{type,ds,target,q:tx().qb};
+  }
+  const L=rnd(lo,hi);
+  if(type==="which"){
+    const d=rnd(1,9),k=rnd(0,L-1);
+    const mk=kk=>{let s="";for(let i=0;i<L;i++){const pl=L-1-i;let c;
+      if(pl===kk)c=d;else{do{c=rnd(i===0?1:0,9)}while(c===d)}s+=c}return s};
+    const right=mk(k),set=new Set([right]);
+    const ks=pick([...Array(L).keys()].filter(x=>x!==k),Math.min(3,L-1));
+    const outs=[];
+    ks.forEach(kk=>{
+      // d at place kk only, never at place k
+      let s;do{s="";for(let i=0;i<L;i++){const pl=L-1-i;let c;
+        if(pl===kk)c=d;else{do{c=rnd(i===0?1:0,9)}while(c===d)}s+=c}}while(set.has(s));
+      set.add(s);outs.push(s)});
+    return{type,q:tx().qw(pn(k),d),opts:mkOpts(fmt(right),outs.map(fmt)),ex:`${d} → ${pn(k)}`,ans:fmt(right),L};
+  }
+  // value / place / zone share a number
+  let s,pos,k,d;
+  do{s=genNum(L);pos=rnd(0,L-1);d=+s[pos]}while(d===0);
+  k=L-1-pos;const val=d*10**k;
+  const ex=`${d} → ${pn(k)} → ${fmt(val)}`;
+  if(type==="value"){
+    const ks=pick([...Array(L).keys()].filter(x=>x!==k),3);
+    return{type,s,pos,q:tx().qv,opts:mkOpts(fmt(val),ks.map(x=>fmt(d*10**x))),ex,ans:fmt(val)};
+  }
+  if(type==="place"){
+    const ks=pick([...Array(L).keys()].filter(x=>x!==k),3);
+    return{type,s,pos,q:tx().qp,opts:mkOpts(pn(k),ks.map(pn)),ex,ans:pn(k)};
+  }
+  const z=Math.floor(k/3),zs=pick([...Array(Math.floor((L-1)/3)+1).keys()].filter(x=>x!==z),3);
+  return{type:"zone",s,pos,q:tx().qz,opts:mkOpts(zn(z),zs.map(zn)),ex:`${d} → ${pn(k)} → ${zn(z)}`,ans:zn(z)};
+}
+
+function show(id){["home","game","end"].forEach(x=>$(x).classList.toggle("hide",x!==id))}
+function ui(){
+  const t=tx();document.documentElement.lang=lang==="si"?"si":"en";
+  $("t1").textContent=t.t1;$("t2").textContent=t.t2;$("start").textContent=t.start;
+  $("lsi").setAttribute("aria-pressed",lang==="si");$("len").setAttribute("aria-pressed",lang==="en");
+  $("lv").innerHTML=t.lv.map((n,i)=>`<button aria-pressed="${i===level}" data-l="${i}"><span class="bar">${["z0","z1","z2","z3"].slice(0,i+2).map(z=>`<i class="${z}"></i>`).join("")}</span><span>${n}<small>${t.ex[i]}</small></span></button>`).join("");
+  $("lv").querySelectorAll("button").forEach(b=>b.onclick=()=>{level=+b.dataset.l;ui()});
+  $("again").textContent=t.again;$("home2").textContent=t.home;
+  try{const b=localStorage.getItem("pvq-best-"+level);$("best").textContent=b?`${t.best}: ${b}/100`:""}catch(e){$("best").textContent=""}
+}
+function startGame(){
+  const base=["value","value","value","place","place","which","which","build","build",level>0?"zone":"value"];
+  seq=shuf(base);qi=0;score=0;streak=0;
+  $("leg").innerHTML=[0,1,2,3].slice(0,level+2).map(z=>`<span class="${ZC[z]}">${zn(z)}</span>`).join("");
+  show("game");nextQ();
+}
+function nextQ(){
+  const t=tx();cur=makeQ(seq[qi]);built=[];
+  $("hq").textContent=`${t.qn} ${qi+1}/10`;$("hs").textContent=`${t.sc}: ${score}${streak>=3?" 🔥":""}`;
+  $("pb").style.width=(qi/10*100)+"%";$("fb").classList.add("hide");$("q").textContent=cur.q;
+  const body=$("body");
+  if(cur.type==="build"){
+    $("mat").innerHTML=tiles(cur.ds.join(""));
+    drawBuild();
+  }else{
+    $("mat").innerHTML=cur.s?tiles(cur.s,cur.pos):`<div class="sub" style="margin:0">&nbsp;</div>`;
+    body.innerHTML=`<div class="opts">`+cur.opts.map((o,i)=>`<button data-i="${i}">${o.l}</button>`).join("")+`</div>`;
+    body.querySelectorAll("button").forEach(b=>b.onclick=()=>pickOpt(+b.dataset.i));
+  }
+}
+function drawBuild(){
+  const t=tx(),n=cur.ds.length;
+  const used=built.map(b=>b.i);
+  $("body").innerHTML=`<div class="ans">${built.length?fmt(built.map(b=>b.d).join("")):"…"}</div>
+  <div class="pad">${cur.ds.map((d,i)=>`<button data-i="${i}" ${used.includes(i)?"disabled":""}>${d}</button>`).join("")}</div>
+  <div class="row"><button id="clr">${t.clr}</button><button class="p" id="chk" ${built.length<n?"disabled":""}>${t.chk}</button></div>`;
+  $("body").querySelectorAll(".pad button").forEach(b=>b.onclick=()=>{built.push({i:+b.dataset.i,d:cur.ds[+b.dataset.i]});drawBuild()});
+  $("clr").onclick=()=>{built=[];drawBuild()};
+  $("chk").onclick=()=>{const g=built.map(b=>b.d).join("");finish(g===cur.target,fmt(cur.target),tx().tb)};
+}
+function pickOpt(i){
+  const btns=$("body").querySelectorAll("button");
+  btns.forEach((b,j)=>{b.disabled=true;if(cur.opts[j].c)b.classList.add("ok")});
+  if(!cur.opts[i].c)btns[i].classList.add("no");
+  finish(cur.opts[i].c,cur.ans,cur.ex);
+}
+function finish(good,ans,ex){
+  const t=tx();
+  if(cur.type==="build"){$("body").querySelectorAll("button").forEach(b=>b.disabled=true);$("body").querySelector(".ans").textContent=fmt(built.map(b=>b.d).join(""))}
+  if(good){score+=10;streak++}else streak=0;
+  $("hs").textContent=`${t.sc}: ${score}${streak>=3?" 🔥":""}`;
+  const last=qi===9;
+  $("fb").innerHTML=`<b class="${good?"ok":"no"}">${good?t.ok:t.no}</b>${good?"":` ${t.ans} <b>${ans}</b>`}<p>${ex}</p><button class="go" id="nx">${last?t.fin:t.next}</button>`;
+  $("fb").classList.remove("hide");
+  $("nx").onclick=()=>{if(last)results();else{qi++;nextQ()}};
+  $("nx").focus({preventScroll:false});
+}
+function results(){
+  const t=tx(),n=score/10,st=n>=9?3:n>=7?2:n>=4?1:0;
+  $("pb").style.width="100%";
+  $("e1").textContent=t.yours;$("e2").textContent=score+"/100";
+  $("e3").textContent="★".repeat(st)+"☆".repeat(3-st);$("e4").textContent=t.msg[st];
+  try{const k="pvq-best-"+level,b=+localStorage.getItem(k)||0;if(score>b)localStorage.setItem(k,score)}catch(e){}
+  ui();show("end");
+}
+$("lsi").onclick=()=>{lang="si";ui()};$("len").onclick=()=>{lang="en";ui()};
+$("start").onclick=startGame;$("again").onclick=startGame;$("home2").onclick=()=>{ui();show("home")};
+ui();
+</script>
+</body>
+</html>
